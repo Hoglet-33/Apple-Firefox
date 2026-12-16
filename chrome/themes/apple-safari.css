@@ -1,0 +1,295 @@
+@import url("apple-surfaces.css");
+@import url("apple-material.css");
+/* Safari separate-tab layout. CSS only: every control retains its Firefox command. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root#main-window {
+    appearance: none !important;
+    font-family: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+    --apple-toolbar: #f0f0f2;
+    --apple-field: #ffffffc9;
+    --apple-selected: #ffffffcf;
+    --apple-trough: #00000009;
+    --apple-pill: #ffffffb8;
+    --apple-ink: #29292d;
+    --apple-muted: #66666c;
+    --apple-edge: #00000020;
+    --apple-hover: #0000000b;
+    --apple-accent: #007aff;
+    --apple-panel: #f8f8fa;
+    --apple-scheme: light;
+    --apple-icon-filter: none;
+    color-scheme: var(--apple-scheme) !important;
+    --background-color-canvas: var(--apple-toolbar) !important;
+    --background-color-box: var(--apple-panel) !important;
+    --background-color-menu: var(--apple-panel) !important;
+    --background-color-default: var(--apple-toolbar) !important;
+    --background-color-subtle: var(--apple-hover) !important;
+    --text-color: var(--apple-ink) !important;
+    --text-color-deemphasized: var(--apple-muted) !important;
+    --lwt-text-color: var(--apple-ink) !important;
+    --panel-background: var(--apple-panel) !important;
+    --panel-color: var(--apple-ink) !important;
+    --panel-border-color: var(--apple-edge) !important;
+    --panel-item-hover-bgcolor: var(--apple-hover) !important;
+    --panel-item-hover-color: var(--apple-ink) !important;
+    --button-background-color: color-mix(in srgb,var(--apple-ink) 8%,var(--apple-panel)) !important;
+    --button-background-color-hover: color-mix(in srgb,var(--apple-ink) 14%,var(--apple-panel)) !important;
+    --button-text-color: var(--apple-ink) !important;
+    --button-text-color-hover: var(--apple-ink) !important;
+    --button-background-color-primary: #0066d6 !important;
+    --button-background-color-primary-hover: #005bbb !important;
+    --button-text-color-primary: #ffffff !important;
+    --color-accent-primary: #0066d6 !important;
+    --color-accent-primary-hover: #005bbb !important;
+    --color-accent-primary-contrast: white !important;
+    --apple-back: url("../icons/apple-back.svg");
+    --apple-forward: url("../icons/apple-forward.svg");
+    --apple-sidebar: url("../icons/apple-sidebar.svg");
+    --apple-reload: url("../icons/apple-reload.svg");
+    --apple-tabs: url("../icons/apple-tabs.svg");
+    --apple-copy: url("../icons/copy-link.svg");
+    --toolbar-color: var(--apple-ink) !important;
+    --toolbarbutton-icon-fill: var(--apple-ink) !important;
+    --toolbarbutton-hover-background: var(--apple-hover) !important;
+    --toolbarbutton-active-background: color-mix(in srgb, var(--apple-ink) 14%, transparent) !important;
+    --toolbarbutton-border-radius: 8px !important;
+    --toolbar-field-color: var(--apple-ink) !important;
+    --toolbar-field-focus-color: var(--apple-ink) !important;
+    --toolbar-field-background-color: var(--apple-field) !important;
+    --toolbar-field-focus-background-color: var(--apple-field) !important;
+    --toolbar-field-border-color: var(--apple-edge) !important;
+    --toolbar-field-focus-border-color: var(--apple-accent) !important;
+    --toolbar-bgcolor: var(--apple-toolbar) !important;
+    --toolbox-bgcolor: var(--apple-toolbar) !important;
+    --tab-min-height: 28px !important;
+    --tabstrip-min-height: 36px !important;
+    --tab-margin-block: 4px !important;
+    --tab-border-radius: 14px !important;
+    --arrowpanel-background: var(--apple-panel) !important;
+    --arrowpanel-color: var(--apple-ink) !important;
+    --arrowpanel-border-color: var(--apple-edge) !important;
+    --arrowpanel-border-radius: 12px !important;
+    --focus-outline-color: var(--apple-accent) !important;
+  }
+  @media -moz-pref("browser.theme.toolbar-theme", 0), (-moz-pref("browser.theme.toolbar-theme", 2) and (prefers-color-scheme: dark)) {
+    :root#main-window {
+      --apple-toolbar: #29292c;
+      --apple-field: #ffffff14;
+      --apple-selected: #ffffff25;
+      --apple-trough: #00000024;
+      --apple-pill: #ffffff12;
+      --apple-ink: #f1f1f3;
+      --apple-muted: #b8b8be;
+      --apple-edge: #ffffff20;
+      --apple-hover: #ffffff10;
+      --apple-accent: #0a84ff;
+      --apple-panel: #303034;
+      --apple-scheme: dark;
+      --apple-back: url("../icons/apple-back-dark.svg");
+      --apple-forward: url("../icons/apple-forward-dark.svg");
+      --apple-sidebar: url("../icons/apple-sidebar-dark.svg");
+      --apple-reload: url("../icons/apple-reload-dark.svg");
+      --apple-tabs: url("../icons/apple-tabs-dark.svg");
+      --apple-copy: url("../icons/copy-link-light.svg");
+    }
+  }
+  #main-window > body { background: var(--apple-toolbar) !important; }
+  #navigator-toolbox {
+    display: flex !important; flex-direction: column !important;
+    background: var(--apple-toolbar) !important;
+    border: 0 !important; border-bottom: 1px solid var(--apple-edge) !important;
+    box-shadow: inset 0 1px #ffffff16 !important;
+  }
+  #toolbar-menubar { order: 0 !important; background: transparent !important; }
+  #nav-bar {
+    order: 1 !important; min-height: 48px !important; padding: 7px 12px !important;
+    --urlbar-container-height: 32px !important;
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    -moz-window-dragging: drag !important;
+  }
+  #TabsToolbar { order: 2 !important; padding-inline: 8px !important; background: transparent !important; }
+  #PersonalToolbar { order: 3 !important; min-height: 26px !important; background: transparent !important; padding-inline: 18px !important; }
+  #PersonalToolbar .bookmark-item { border-radius: 6px !important; color: var(--apple-ink) !important; }
+  #PersonalToolbar :is(#personal-toolbar-empty,#personal-toolbar-empty-description) { color: var(--apple-muted) !important; }
+  #PersonalToolbar #personal-toolbar-empty-description a { color: var(--apple-accent) !important; }
+  #nav-bar-customization-target { align-items: center !important; }
+  :root:not([customizing]) #nav-bar toolbarspring { display: none !important; }
+  #nav-bar-customization-target > * { order: 20 !important; }
+  #nav-bar #sidebar-button { order: -30 !important; }
+  #nav-bar #back-button { order: -20 !important; }
+  #nav-bar #forward-button { order: -19 !important; }
+  #nav-bar #stop-reload-button { order: 1 !important; }
+  #nav-bar #urlbar-container { order: 0 !important; }
+  #nav-bar :is(toolbarbutton, #urlbar-container), #TabsToolbar toolbarbutton { -moz-window-dragging: no-drag !important; }
+  #nav-bar .toolbarbutton-1, #TabsToolbar .toolbarbutton-1 {
+    color: var(--apple-ink) !important; --toolbarbutton-padding-inner: 8px !important;
+  }
+  #nav-bar .toolbarbutton-1 { height: 32px !important; min-height: 32px !important; }
+  #PanelUI-menu-button { padding-block: 0 !important; align-self: center !important; }
+  #nav-bar :is(#back-button,#forward-button,#sidebar-button) > .toolbarbutton-icon {
+    -moz-context-properties: fill !important; fill: currentColor !important;
+    width: 32px !important; height: 32px !important; padding: 8px !important; box-sizing: border-box !important;
+    filter: var(--apple-icon-filter) !important;
+  }
+  #back-button, #back-button > .toolbarbutton-icon { list-style-image: var(--apple-back) !important; }
+  #forward-button, #forward-button > .toolbarbutton-icon { list-style-image: var(--apple-forward) !important; }
+  #sidebar-button, #sidebar-button > .toolbarbutton-icon { list-style-image: var(--apple-sidebar) !important; }
+  #nav-bar :is(#back-button,#forward-button) { width: 32px !important; min-width: 32px !important; margin: 0 !important; background: var(--apple-pill) !important; }
+  #nav-bar #back-button { border-radius: 16px 0 0 16px !important; padding: 0 !important; }
+  #nav-bar #forward-button { border-radius: 0 16px 16px 0 !important; padding: 0 !important; }
+  #nav-bar #sidebar-button { margin-inline: 4px 10px !important; padding: 0 !important; border-radius: 16px !important; background: var(--apple-pill) !important; }
+  #reload-button { list-style-image: var(--apple-reload) !important; }
+  #reload-button > .toolbarbutton-icon { filter: var(--apple-icon-filter) !important; }
+  #nav-bar #stop-reload-button {
+    position: relative !important; z-index: 2 !important;
+    width: 32px !important; min-width: 32px !important; height: 32px !important;
+    margin-inline: -34px auto !important;
+  }
+  #nav-bar #stop-reload-button > .toolbarbutton-1 { width: 32px !important; min-width: 32px !important; padding: 0 !important; margin: 0 !important; }
+  #urlbar:not([focused],[open],[popover-open]) > .urlbar-input-container { padding-inline-end: 40px !important; }
+  #nav-bar:has(#urlbar:is([focused],[open],[popover-open])) #stop-reload-button { opacity: 0 !important; pointer-events: none !important; }
+  #nav-bar #urlbar-container {
+    min-width: 180px !important; max-width: 600px !important; flex: 1 1 520px !important;
+    margin-inline: auto 0 !important; padding-inline: 12px 0 !important;
+    height: 32px !important; min-height: 32px !important; padding-block: 0 !important;
+  }
+  #urlbar {
+    --urlbar-height: 32px !important;
+    --urlbar-border-radius: 16px !important;
+    --urlbar-inner-border-radius: 12px !important;
+    --urlbar-background-color: var(--apple-field) !important;
+    --urlbar-background-color-focus: var(--apple-panel) !important;
+    --urlbar-box-bgcolor: transparent !important;
+    --urlbar-box-text-color: var(--apple-ink) !important;
+    color: var(--apple-ink) !important;
+  }
+  #urlbar > :is(#urlbar-background,.urlbar-background) {
+    background: var(--apple-field) !important; border: 1px solid var(--apple-edge) !important;
+    border-radius: 16px !important; box-shadow: 0 1px 3px #00000006, inset 0 1px #ffffff18 !important;
+  }
+  #urlbar[focused] > :is(#urlbar-background,.urlbar-background) {
+    border-color: var(--apple-accent) !important; box-shadow: 0 0 0 2px color-mix(in srgb,var(--apple-accent) 28%,transparent) !important;
+  }
+  #urlbar-input { color: var(--apple-ink) !important; font-size: 13px !important; text-align: center !important; }
+  #urlbar[focused] #urlbar-input { text-align: start !important; }
+  #urlbar-input::placeholder { color: var(--apple-muted) !important; opacity: 1 !important; }
+  #urlbar:is([open],[popover-open]) > :is(#urlbar-background,.urlbar-background) { background: var(--apple-panel) !important; }
+  #urlbar:is([open],[popover-open]) > :is(#urlbar-background,.urlbar-background) { border-radius: 14px !important; }
+  .urlbarView {
+    background: var(--apple-panel) !important; color: var(--apple-ink) !important;
+    border-color: var(--apple-edge) !important;
+    --urlbarView-highlight-background: var(--apple-accent) !important;
+    --urlbarView-highlight-color: white !important;
+  }
+  #urlbar, .urlbarView {
+    --urlbarview-text-color: var(--apple-ink) !important;
+    --urlbarview-text-color-secondary: var(--apple-muted) !important;
+    --urlbarview-text-color-selected: #ffffff !important;
+    --urlbarview-background-color-selected: #0066d6 !important;
+    --urlbarview-background-color-hover: var(--apple-hover) !important;
+    --urlbar-input-container-outline-open: none !important;
+    --urlbar-input-container-outline-open-focused: none !important;
+  }
+  .urlbarView-row, .urlbarView-row-inner { color: var(--apple-ink) !important; }
+  .urlbarView-row-inner { border-radius: 8px !important; }
+  .urlbarView-row :is(.urlbarView-title,.urlbarView-action,.urlbarView-url) { color: var(--apple-ink) !important; opacity: 1 !important; }
+  .urlbarView-row[selected] .urlbarView-row-inner { background: #0066d6 !important; color: white !important; }
+  .urlbarView-row[selected] :is(.urlbarView-title,.urlbarView-title strong,.urlbarView-action,.urlbarView-url,.urlbarView-title-separator) { color: white !important; -webkit-text-fill-color: currentColor !important; opacity: 1 !important; }
+  #customization-container, #customization-content-container { background: var(--apple-toolbar) !important; color: var(--apple-ink) !important; }
+  #customization-palette toolbarpaletteitem { color: var(--apple-ink) !important; }
+  #customization-footer { background: var(--apple-panel) !important; color: var(--apple-ink) !important; }
+  #customization-panel-container { background: var(--apple-panel) !important; color: var(--apple-ink) !important; }
+  #urlbar #pageAction-urlbar-jasonho_jason { list-style-image: var(--apple-copy) !important; }
+  #urlbar #pageAction-urlbar-jasonho_jason > image { list-style-image: inherit !important; }
+  #tabbrowser-tabs[orient="horizontal"] { --tab-min-width: 100px !important; --tab-max-width: 100vw !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tab-content { padding-inline: 10px !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tab-label-container { text-align: center !important; }
+  .tab-label { font-size: 12px !important; }
+  .tab-content { color: var(--apple-muted) !important; }
+  .tabbrowser-tab:is([selected],[multiselected]) .tab-content { color: var(--apple-ink) !important; }
+  #tabbrowser-tabs[orient="horizontal"] #tabbrowser-arrowscrollbox { background: var(--apple-trough) !important; border-radius: 18px !important; }
+  .tab-background { position: relative !important; background: transparent !important; border: 1px solid transparent !important; border-radius: 14px !important; box-shadow: none !important; }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([selected],[pinned],:hover) .tab-background::after {
+    content: "" !important; position: absolute !important; inset-block: 6px !important;
+    inset-inline-end: -2px !important; width: 1px !important; background: var(--apple-edge) !important; pointer-events: none !important;
+  }
+  .tabbrowser-tab:not([selected],[multiselected]):hover .tab-background { background: var(--apple-hover) !important; }
+  .tabbrowser-tab:is([selected],[multiselected]) .tab-background {
+    background: var(--apple-selected) !important; border-color: var(--apple-edge) !important;
+    box-shadow: 0 1px 2px #0000000a, inset 0 1px #ffffff18 !important;
+  }
+  /* Real close buttons, on Safari's leading edge. Pins retain their native affordances. */
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-close-button {
+    order: -1 !important; width: 24px !important; height: 24px !important; padding: 6px !important;
+    margin-inline: -5px 5px !important; border-radius: 6px !important;
+    opacity: 0 !important;
+  }
+  #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:is([selected],:hover,:focus-within) .tab-close-button { opacity: 1 !important; }
+  /* Use Firefox's existing navigation-toolbar window-control box. No fake buttons. */
+  :root[customtitlebar]:not([inFullscreen]) #nav-bar > .titlebar-buttonbox-container {
+    display: flex !important; order: -100 !important; align-items: center !important;
+    padding-inline: 0 14px !important;
+  }
+  :root[customtitlebar]:not([inFullscreen]) #TabsToolbar > .titlebar-buttonbox-container { display: none !important; }
+  #nav-bar .titlebar-spacer, #TabsToolbar .titlebar-spacer { display: none !important; }
+  #nav-bar .titlebar-buttonbox { appearance: none !important; align-items: center !important; }
+  #nav-bar .titlebar-button {
+    appearance: none !important; padding: 0 !important; margin: 0 !important;
+    width: 20px !important; min-width: 20px !important; height: 32px !important;
+    background: transparent !important; border: 0 !important; border-radius: 6px !important;
+    align-items: center !important; justify-content: center !important;
+    -moz-window-dragging: no-drag !important;
+  }
+  #nav-bar .titlebar-button .toolbarbutton-icon { display: none !important; }
+  #nav-bar .titlebar-close { order: 0 !important; --apple-control: #ff5f57; --apple-glyph: url("../icons/window-close.svg"); }
+  #nav-bar .titlebar-min { order: 1 !important; --apple-control: #febc2e; --apple-glyph: url("../icons/window-minimize.svg"); }
+  #nav-bar :is(.titlebar-max,.titlebar-restore) { order: 2 !important; --apple-control: #28c840; --apple-glyph: url("../icons/window-expand.svg"); }
+  #nav-bar .titlebar-button::before {
+    content: "" !important; width: 12px !important; height: 12px !important;
+    border-radius: 50% !important; background: var(--apple-control) !important;
+    box-shadow: inset 0 0 0 .5px #00000030 !important;
+  }
+  #nav-bar .titlebar-button::after {
+    content: "" !important; position: absolute !important; width: 8px !important; height: 8px !important;
+    background: #000000a0 !important; mask: var(--apple-glyph) center / contain no-repeat !important; opacity: 0 !important;
+    pointer-events: none !important;
+  }
+  #nav-bar .titlebar-buttonbox:hover .titlebar-button::after { opacity: 1 !important; }
+  :root:not([sizemode="maximized"]) #nav-bar .titlebar-restore,
+  :root[sizemode="maximized"] #nav-bar .titlebar-max { display: none !important; }
+  :root:-moz-window-inactive #nav-bar .titlebar-button::before { background: #96969a !important; }
+  #tabbrowser-tabpanels { margin: 0 !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  #sidebar-box { background: var(--apple-panel) !important; color: var(--apple-ink) !important; }
+  #alltabs-button { list-style-image: var(--apple-tabs) !important; -moz-context-properties: fill !important; fill: currentColor !important; }
+  #alltabs-button > .toolbarbutton-icon { filter: var(--apple-icon-filter) !important; }
+  @media (min-width: 1100px) {
+    :root:not([customizing]) #nav-bar #urlbar-container {
+      --apple-address-width: min(40.5vw,600px);
+      flex: 0 0 var(--apple-address-width) !important;
+      width: var(--apple-address-width) !important;
+      padding-inline: 0 !important;
+      margin-inline: max(12px,calc(50vw - var(--apple-address-width) / 2 - 196px)) 0 !important;
+    }
+  }
+  panelview .subviewbutton { border-radius: 7px !important; }
+  @media (max-width: 900px) {
+    #nav-bar { padding-inline: 6px !important; }
+    #nav-bar #urlbar-container { padding-inline: 8px 0 !important; }
+    #nav-bar > .titlebar-buttonbox-container { padding-inline-end: 4px !important; }
+    #nav-bar #sidebar-button { margin-inline: 0 4px !important; }
+  }
+  @media (max-width: 600px) {
+    #nav-bar { padding-inline: 2px !important; }
+    :root:not([customizing]) #nav-bar toolbarspring { display: none !important; }
+    #nav-bar #urlbar-container { padding-inline: 2px 0 !important; min-width: 180px !important; }
+    #nav-bar .titlebar-button { width: 22px !important; min-width: 22px !important; }
+    :root[customtitlebar]:not([inFullscreen]) #nav-bar > .titlebar-buttonbox-container { padding-inline-end: 4px !important; }
+    #nav-bar #sidebar-button { width: 32px !important; margin-inline: 0 !important; }
+    #PanelUI-menu-button { padding-inline: 0 !important; }
+  }
+  @media (forced-colors: active) {
+    :root#main-window { --apple-toolbar: Canvas; --apple-field: Canvas; --apple-selected: Canvas; --apple-ink: CanvasText; --apple-muted: CanvasText; --apple-edge: CanvasText; --apple-accent: Highlight; --apple-panel: Canvas; }
+    #nav-bar .titlebar-button::before { background: ButtonFace !important; border: 1px solid ButtonText !important; }
+    #nav-bar .titlebar-button::after { background: ButtonText !important; opacity: 1 !important; }
+  }
+}

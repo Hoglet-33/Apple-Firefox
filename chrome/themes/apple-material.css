@@ -1,0 +1,201 @@
+/* Firefox adaptation of Glisse's MIT-licensed glass palette and surface recipe.
+ * See ../GLISSE-NOTES.md. Native Firefox commands and tab-group DOM stay intact.
+ * Backdrop blur is supported; Chromium's SVG backdrop refraction is not used.
+ */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root#main-window[windowtype="navigator:browser"] {
+    --am-glass: rgb(255 255 255 / .6);
+    --am-edge: rgb(0 0 0 / .08);
+    --am-light: rgb(255 255 255 / .62);
+    --am-drop: rgb(0 0 0 / .06);
+    --am-surface: rgb(250 250 252 / .96);
+    --am-shadow: rgb(25 25 35 / .12);
+    --am-motion: 120ms;
+    --apple-toolbar: #ececef;
+    --apple-field: var(--am-glass);
+    --apple-selected: rgb(255 255 255 / .72);
+    --apple-pill: var(--am-glass);
+    --apple-edge: var(--am-edge);
+    --apple-trough: rgb(118 118 128 / .08);
+  }
+  @media -moz-pref("browser.theme.toolbar-theme", 0), (-moz-pref("browser.theme.toolbar-theme", 2) and (prefers-color-scheme: dark)) {
+    :root#main-window[windowtype="navigator:browser"] {
+      --am-glass: rgb(70 70 70 / .62);
+      --am-edge: rgb(255 255 255 / .13);
+      --am-light: rgb(255 255 255 / .10);
+      --am-drop: transparent;
+      --am-surface: rgb(28 28 31 / .97);
+      --am-shadow: rgb(0 0 0 / .38);
+      --apple-toolbar: #29292c;
+      --apple-selected: rgb(235 235 245 / .18);
+      --apple-trough: rgb(0 0 0 / .10);
+    }
+  }
+  #main-window #navigator-toolbox {
+    background-image: linear-gradient(rgb(255 255 255 / .025), transparent) !important;
+    box-shadow: inset 0 1px var(--am-light) !important;
+  }
+  #main-window #urlbar > :is(#urlbar-background, .urlbar-background) {
+    backdrop-filter: blur(3px) saturate(1.5) !important;
+    box-shadow: inset 0 .5px var(--am-light), 0 1px 3px var(--am-drop) !important;
+  }
+  #main-window #urlbar[focused] > :is(#urlbar-background, .urlbar-background) {
+    /* Keep the editing state legible and its keyboard focus unambiguous. */
+    background: var(--apple-panel) !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--apple-accent) 28%, transparent) !important;
+  }
+  #main-window #nav-bar :is(#sidebar-button, #back-button, #forward-button) {
+    box-shadow: inset 0 .5px var(--am-light), 0 1px 3px var(--am-drop) !important;
+  }
+  #main-window .tabbrowser-tab:is([selected], [multiselected]) .tab-background {
+    box-shadow: inset 0 .5px var(--am-light), 0 1px 3px var(--am-drop) !important;
+  }
+  /* Safari reveals a tab's close control when that tab is hovered. Keep the
+   * keyboard focus path, and reserve its space so the title never jumps. */
+  #main-window #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]) .tab-close-button {
+    opacity: 0 !important; pointer-events: none !important;
+  }
+  #main-window #tabbrowser-tabs[orient="horizontal"] .tabbrowser-tab:not([pinned]):is(:hover, :focus-within, .tablist-keyboard-focus) .tab-close-button {
+    opacity: 1 !important; pointer-events: auto !important;
+  }
+
+  /* Mac window buttons reveal their symbols together on hover. On Windows the
+   * existing green command is Zoom (maximize/restore), represented by a plus.
+   * Each pseudo-element is anchored to its own real, accessible button. */
+  #main-window #nav-bar .titlebar-button { position: relative !important; }
+  #main-window #nav-bar .titlebar-button::after {
+    inset: 50% auto auto 50% !important;
+    transform: translate(-50%, -50%) !important;
+    background: rgb(0 0 0 / .65) !important;
+  }
+  #main-window #nav-bar :is(.titlebar-max, .titlebar-restore) {
+    --apple-glyph: url("../icons/window-zoom.svg");
+  }
+  #main-window #nav-bar .titlebar-button:active::before { filter: brightness(.88) !important; }
+  #main-window #nav-bar .titlebar-button:focus-visible {
+    outline: 2px solid var(--apple-accent) !important; outline-offset: 1px !important;
+  }
+
+  /* The screenshot's cyan stripe was Firefox's native group line, repeated
+   * below both the label and every tab. Use a quiet label with a color dot and
+   * disclosure arrow. Keep the native drag-target line while actually dragging. */
+  #main-window #tabbrowser-tabs:not([movingtab]) .tab-group-line {
+    display: none !important;
+  }
+  #main-window #tabbrowser-tabs :is(.tab-group-label-container, .tab-group-overflow-count-container)::after {
+    display: none !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label-container {
+    padding-inline: 3px 6px !important;
+    margin-inline: 0 !important;
+    align-self: stretch !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label-hover-highlight {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 13px !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+    min-width: 42px !important;
+    max-width: 170px !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    line-height: 24px !important;
+    padding-inline: 10px !important;
+    margin-block: auto !important;
+    border: .5px solid var(--am-edge) !important;
+    border-radius: 13px !important;
+    background: var(--am-glass) !important;
+    color: var(--apple-ink) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    outline: none !important;
+    box-shadow: inset 0 .5px var(--am-light) !important;
+    transition: background-color var(--am-motion) ease !important;
+    -moz-window-dragging: no-drag !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label::before {
+    content: "" !important;
+    display: block !important;
+    flex: 0 0 6px !important;
+    width: 6px !important; height: 6px !important;
+    border-radius: 50% !important;
+    background: var(--tab-group-color) !important;
+    pointer-events: none !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label::after {
+    content: "" !important;
+    display: block !important;
+    width: 8px !important; height: 8px !important;
+    flex: 0 0 8px !important;
+    background: var(--apple-muted) !important;
+    mask: url("../icons/apple-disclosure.svg") center / contain no-repeat !important;
+    pointer-events: none !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) tab-group[collapsed] .tab-group-label::after {
+    transform: rotate(-90deg) !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label:hover {
+    background: color-mix(in srgb, var(--apple-ink) 12%, var(--apple-toolbar)) !important;
+  }
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) tab-group[hasactivetab] .tab-group-label {
+    background: var(--apple-selected) !important;
+  }
+  #main-window #tabbrowser-tabs[orient="horizontal"] .tab-group-overflow-count {
+    color: var(--apple-muted) !important;
+    background: var(--apple-hover) !important;
+    font-size: 11px !important;
+    border-radius: 10px !important;
+    min-width: 20px !important;
+    height: 20px !important;
+    padding: 2px 5px !important;
+  }
+  #main-window #tabbrowser-tabs[orient="vertical"][expanded] .tab-group-label-container {
+    margin-inline-start: 8px !important;
+    padding-block: 4px !important;
+  }
+  #main-window #tabbrowser-tabs[orient="vertical"][expanded] .tab-group-label {
+    justify-content: start !important;
+    align-self: start !important;
+  }
+  #main-window #tabbrowser-tabs[tablist-has-focus] .tab-group-label.tablist-keyboard-focus,
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label:focus-visible,
+  #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label[dragover-groupTarget] {
+    outline: 2px solid var(--apple-accent) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* OS-backed popups cannot sample web content behind their separate windows.
+   * Use a nearly opaque fallback; translucency must not make menu text unreadable. */
+  #main-window :is(menupopup, panel) {
+    --panel-background: var(--am-surface) !important;
+    --arrowpanel-background: var(--am-surface) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root#main-window[windowtype="navigator:browser"] { --am-motion: 0ms; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :root#main-window[windowtype="navigator:browser"] {
+      --am-glass: var(--apple-panel); --am-surface: var(--apple-panel);
+    }
+    #main-window #urlbar > :is(#urlbar-background, .urlbar-background) { backdrop-filter: none !important; }
+  }
+  @media (forced-colors: active) {
+    :root#main-window[windowtype="navigator:browser"] {
+      --am-glass: Canvas; --am-surface: Canvas; --am-edge: CanvasText;
+      --am-light: transparent; --am-shadow: transparent; --am-drop: transparent;
+      --apple-toolbar: Canvas; --apple-field: Canvas; --apple-selected: Canvas;
+      --apple-pill: Canvas; --apple-edge: CanvasText; --apple-trough: Canvas;
+    }
+    #main-window #urlbar > :is(#urlbar-background, .urlbar-background) { backdrop-filter: none !important; }
+    #main-window #nav-bar .titlebar-button::after { background: ButtonText !important; }
+    #main-window #tabbrowser-tabs:is([orient="horizontal"], [orient="vertical"][expanded]) .tab-group-label::before { background: CanvasText !important; }
+  }
+}

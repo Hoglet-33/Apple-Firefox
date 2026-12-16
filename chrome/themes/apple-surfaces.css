@@ -1,0 +1,185 @@
+/* Conventional opaque macOS surfaces. No simulated Liquid Glass.
+ * Exact document allowlist: these rules never recolor ordinary websites.
+ * Firefox retains command handlers, state, accessibility, and warning colors.
+ */
+@-moz-document url("chrome://browser/content/browser.xhtml"),
+  url("chrome://browser/content/places/bookmarksSidebar.xhtml"),
+  url("chrome://browser/content/places/historySidebar.xhtml"),
+  url("chrome://browser/content/places/places.xhtml"),
+  url("chrome://browser/content/sidebar/sidebar-main.html"),
+  url-prefix("about:preferences"), url("about:addons"), url("about:downloads") {
+  :root {
+    --as-font: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+    --as-canvas: #f5f5f7;
+    --as-panel: #ffffff;
+    --as-sidebar: #ebebed;
+    --as-ink: #1d1d1f;
+    --as-muted: #616165;
+    --as-edge: #d5d5d8;
+    --as-hover: #e8e8eb;
+    --as-pressed: #dcdce0;
+    --as-accent: #0066d6;
+    --as-selection: #0066d6;
+    --as-on-accent: #ffffff;
+    --as-motion: 120ms;
+    font-family: var(--as-font) !important;
+    --background-color-canvas: var(--as-canvas) !important;
+    --background-color-box: var(--as-panel) !important;
+    --background-color-card: var(--as-panel) !important;
+    --background-color-menu: var(--as-panel) !important;
+    --background-color-subtle: var(--as-sidebar) !important;
+    --text-color: var(--as-ink) !important;
+    --text-color-deemphasized: var(--as-muted) !important;
+    --border-color: var(--as-edge) !important;
+    --border-color-deemphasized: var(--as-edge) !important;
+    --border-color-interactive: var(--as-edge) !important;
+    --input-background-color: var(--as-panel) !important;
+    --input-color: var(--as-ink) !important;
+    --input-border-color: var(--as-edge) !important;
+    --input-border-color-focus: var(--as-accent) !important;
+    --button-border-radius: 6px !important;
+    --button-background-color: var(--as-panel) !important;
+    --button-background-color-hover: var(--as-hover) !important;
+    --button-background-color-active: var(--as-pressed) !important;
+    --button-text-color: var(--as-ink) !important;
+    --button-text-color-hover: var(--as-ink) !important;
+    --button-text-color-active: var(--as-ink) !important;
+    --button-background-color-primary: var(--as-selection) !important;
+    --button-background-color-primary-hover: color-mix(in srgb,var(--as-accent) 88%,black) !important;
+    --button-background-color-primary-active: color-mix(in srgb,var(--as-accent) 78%,black) !important;
+    --button-text-color-primary: var(--as-on-accent) !important;
+    --button-text-color-primary-hover: var(--as-on-accent) !important;
+    --button-text-color-primary-active: var(--as-on-accent) !important;
+    --button-background-color-ghost-selected: var(--as-hover) !important;
+    --button-text-color-ghost-selected: var(--as-ink) !important;
+    --color-accent-primary: var(--as-accent) !important;
+    --color-accent-primary-contrast: var(--as-on-accent) !important;
+    --focus-outline-color: var(--as-accent) !important;
+    --link-color: var(--as-accent) !important;
+    --link-color-hover: var(--as-accent) !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --as-canvas: #242426; --as-panel: #303033; --as-sidebar: #29292c;
+      --as-ink: #f1f1f3; --as-muted: #b8b8be; --as-edge: #505054;
+      --as-hover: #3c3c40; --as-pressed: #48484d; --as-accent: #0a84ff;
+    }
+  }
+  /* Browser chrome follows its toolbar choice; content follows Firefox's
+   * content color scheme so a light website preference stays meaningful. */
+  @media -moz-pref("browser.theme.toolbar-theme", 0) {
+    :root#main-window {
+      --as-canvas: #242426; --as-panel: #303033; --as-sidebar: #29292c;
+      --as-ink: #f1f1f3; --as-muted: #b8b8be; --as-edge: #505054;
+      --as-hover: #3c3c40; --as-pressed: #48484d; --as-accent: #0a84ff;
+    }
+  }
+  @media -moz-pref("browser.theme.toolbar-theme", 1) {
+    :root#main-window {
+      --as-canvas: #f5f5f7; --as-panel: #ffffff; --as-sidebar: #ebebed;
+      --as-ink: #1d1d1f; --as-muted: #616165; --as-edge: #d5d5d8;
+      --as-hover: #e8e8eb; --as-pressed: #dcdce0; --as-accent: #0066d6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root { --as-motion: 0ms; }
+  }
+  @media (forced-colors: active) {
+    :root, :root#main-window {
+      --as-canvas: Canvas; --as-panel: Canvas; --as-sidebar: Canvas;
+      --as-ink: CanvasText; --as-muted: CanvasText; --as-edge: CanvasText;
+      --as-hover: ButtonFace; --as-pressed: ButtonFace;
+      --as-accent: Highlight; --as-selection: Highlight; --as-on-accent: HighlightText;
+    }
+  }
+}
+
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  menupopup {
+    --panel-background: var(--as-panel) !important;
+    --panel-color: var(--as-ink) !important;
+    --panel-border-color: var(--as-edge) !important;
+    --panel-border-radius: 8px !important;
+    --panel-padding: 5px !important;
+    font: 13px var(--as-font) !important;
+  }
+  menupopup > :is(menu,menuitem) {
+    border-radius: 4px !important;
+    padding-block: 4px !important;
+  }
+  menupopup > :is(menu,menuitem)[_moz-menuactive="true"]:not([disabled="true"]) {
+    background-color: var(--as-selection) !important;
+    color: var(--as-on-accent) !important;
+  }
+  menupopup > :is(menu,menuitem)[disabled="true"] { color: var(--as-muted) !important; }
+  menuseparator { margin-block: 4px !important; }
+  tooltip {
+    appearance: none !important;
+    background: var(--as-panel) !important; color: var(--as-ink) !important;
+    border: 1px solid var(--as-edge) !important; border-radius: 5px !important;
+    padding: 4px 7px !important; font: 12px var(--as-font) !important;
+  }
+  panel, panelview { font-family: var(--as-font) !important; }
+  #downloadsPanel, #appMenu-popup, #widget-overflow, #notification-popup {
+    --panel-background: var(--as-panel) !important;
+    --panel-color: var(--as-ink) !important;
+    --panel-border-color: var(--as-edge) !important;
+    --panel-border-radius: 12px !important;
+  }
+  #downloadsListBox > richlistitem { border-radius: 7px !important; }
+  #sidebar-main, #sidebar-box, #sidebar-header {
+    background-color: var(--as-sidebar) !important; color: var(--as-ink) !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] .tab-background { border-radius: 7px !important; }
+  #tabbrowser-tabs[orient="vertical"] .tab-label { font-size: 13px !important; }
+  findbar {
+    background: var(--as-panel) !important; color: var(--as-ink) !important;
+    border-top: 1px solid var(--as-edge) !important;
+    font: 13px var(--as-font) !important;
+  }
+  /* Only transient color feedback; never animate layout, spinners, or progress. */
+  .tab-background, panelview .subviewbutton, #PersonalToolbar .bookmark-item {
+    transition: background-color var(--as-motion) ease-out !important;
+  }
+  #nav-bar .titlebar-button:focus-visible {
+    outline: 2px solid var(--as-accent) !important; outline-offset: 1px !important;
+  }
+  #nav-bar .titlebar-button:focus-visible::after { opacity: 1 !important; }
+  @media (forced-colors: active) {
+    #urlbar, .urlbarView {
+      --urlbarview-background-color-selected: Highlight !important;
+      --urlbarview-text-color-selected: HighlightText !important;
+    }
+    #urlbar .urlbarView-row[selected] .urlbarView-row-inner {
+      background: Highlight !important; color: HighlightText !important;
+    }
+    #urlbar .urlbarView-row[selected] :is(.urlbarView-title,.urlbarView-title strong,.urlbarView-action,.urlbarView-url,.urlbarView-title-separator) {
+      color: HighlightText !important;
+    }
+  }
+}
+
+@-moz-document url-prefix("about:preferences"), url("about:addons"), url("about:downloads") {
+  html, body { background-color: var(--as-canvas) !important; color: var(--as-ink) !important; font-family: var(--as-font) !important; }
+  moz-page-nav {
+    background: var(--as-sidebar) !important;
+    --page-nav-button-background-color: transparent !important;
+    --page-nav-button-background-color-hover: var(--as-hover) !important;
+    --page-nav-button-background-color-active: var(--as-pressed) !important;
+    --page-nav-button-background-color-selected: var(--as-selection) !important;
+    --page-nav-button-text-color: var(--as-ink) !important;
+    --page-nav-button-text-color-hover: var(--as-ink) !important;
+    --page-nav-button-text-color-active: var(--as-ink) !important;
+    --page-nav-button-text-color-selected: var(--as-on-accent) !important;
+    --page-nav-button-border-radius: 7px !important;
+    --page-nav-button-border-radius-focused: 7px !important;
+    --page-nav-button-indicator-width: 0px !important;
+  }
+  #categories .category, .category { border-radius: 7px !important; }
+  #categories .category[selected], .category[selected="true"] {
+    background-color: var(--as-selection) !important; color: var(--as-on-accent) !important;
+  }
+  .navigation, #sidebar { background-color: var(--as-sidebar) !important; }
+  .card, .content-blocking-category { border-radius: 10px !important; }
+  /* Keep Firefox's responsive layout and preference controls intact. */
+}

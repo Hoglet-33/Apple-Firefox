@@ -1,0 +1,68 @@
+@import url("apple-surfaces.css");
+/* Firefox's start page. Web pages are untouched; settings retain native layout. */
+@-moz-document url("about:newtab"), url("about:home") {
+  :root { --newtab-background-color: #f5f5f7 !important; --newtab-background-color-secondary: #ffffff !important; --newtab-text-primary-color: #29292d !important; --newtab-text-secondary-color: #66666c !important; --newtab-primary-action-background: #007aff !important; }
+  @media (prefers-color-scheme: dark) {
+    :root { --newtab-background-color: #222225 !important; --newtab-background-color-secondary: #363639 !important; --newtab-text-primary-color: #f1f1f3 !important; --newtab-text-secondary-color: #b8b8be !important; }
+  }
+  body { font-family: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", sans-serif !important; }
+  .logo-and-wordmark, .logo-and-wordmark-wrapper { display: none !important; }
+  .search-wrapper .search-inner-wrapper { width: min(640px, calc(100vw - 48px)) !important; max-width: 100% !important; margin-inline: auto !important; }
+  .search-wrapper { width: 100% !important; max-width: 100% !important; }
+  .outer-wrapper, .nova-enabled.container { box-sizing: border-box !important; }
+  @media (max-width: 700px) {
+    .nova-enabled.container { grid-template-columns: minmax(0,1fr) !important; padding-inline: 20px !important; }
+    .nova-enabled.container .content { grid-column: 1 !important; min-width: 0 !important; max-width: 100% !important; width: 100% !important; }
+    .nova-enabled.container > .search-wrapper { grid-column: 1 !important; }
+    .nova-enabled :is(.content,.content-full-width) > .search-wrapper { grid-column: 1 / -1 !important; }
+    .nova-enabled.container :is(.sidebar-inline-start,.sidebar-inline-end) { grid-column: 1 !important; grid-row: 1 !important; }
+    .nova-enabled.container .sidebar-inline-end { justify-self: end !important; }
+    .top-sites-list { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; max-width: 100% !important; }
+  }
+  content-search-handoff-ui { --content-search-handoff-ui-border-radius: 14px !important; border-radius: 14px !important; }
+  .top-site-outer, .top-site-outer .tile { border-radius: 14px !important; }
+  .top-site-outer .tile { box-shadow: 0 2px 8px #00000014 !important; }
+  .top-site-outer .title { font-size: 12px !important; }
+}
+
+/* Glisse-inspired frosted controls over the user's actual New Tab wallpaper. */
+@-moz-document url("about:newtab"), url("about:home") {
+  :root {
+    --am-start-glass: rgb(255 255 255 / .6);
+    --am-start-ink: #29292d;
+    --am-start-edge: rgb(0 0 0 / .08);
+    --am-start-light: rgb(255 255 255 / .62);
+    --newtab-primary-action-background: #007aff !important;
+    --color-accent-primary: #007aff !important;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --am-start-glass: rgb(40 40 40 / .72);
+      --am-start-ink: #f1f1f3;
+      --am-start-edge: rgb(255 255 255 / .13);
+      --am-start-light: rgb(255 255 255 / .10);
+      --newtab-primary-action-background: #0a84ff !important;
+      --color-accent-primary: #0a84ff !important;
+    }
+  }
+  content-search-handoff-ui {
+    --content-search-handoff-ui-background-color: transparent !important;
+    --content-search-handoff-ui-color: var(--am-start-ink) !important;
+    --content-search-handoff-ui-fill: var(--am-start-ink) !important;
+    --content-search-handoff-ui-border-radius: 26px !important;
+    --box-shadow-level-3: none !important;
+    border-radius: 26px !important;
+    background: var(--am-start-glass) !important;
+    backdrop-filter: blur(22px) saturate(1.5) !important;
+    box-shadow: inset 0 0 0 .5px var(--am-start-edge), inset 0 .5px var(--am-start-light), 0 4px 16px #00000014 !important;
+  }
+  .top-site-outer .tile {
+    background: var(--am-start-glass) !important;
+    backdrop-filter: blur(12px) saturate(1.5) !important;
+    box-shadow: inset 0 0 0 .5px var(--am-start-edge), inset 0 .5px var(--am-start-light), 0 2px 8px #00000014 !important;
+  }
+  @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+    :root { --am-start-glass: var(--newtab-background-color-secondary); }
+    content-search-handoff-ui, .top-site-outer .tile { backdrop-filter: none !important; }
+  }
+}

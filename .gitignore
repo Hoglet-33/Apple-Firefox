@@ -1,0 +1,23 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Release artifacts
+dist/
+*.zip
+
+# Local installs and backups (never commit profile data)
+chrome.backup.*
+*.xpi
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Editors
+.vscode/
+.idea/

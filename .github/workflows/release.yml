@@ -1,0 +1,36 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate payload and refresh checksums
+        run: python3 tools/check-package.py --strict --write-manifest
+
+      - name: Build release zip
+        run: |
+          set -eu
+          version="${GITHUB_REF_NAME:-dev}"
+          out="dist/apple-firefox-${version}"
+          mkdir -p "$out"
+          cp README.md LICENSE CREDITS.md CHANGELOG.md Install.cmd Uninstall.cmd install.ps1 install.sh "$out/"
+          cp -R chrome screenshots docs SHA256.json "$out/"
+          cd dist
+          zip -r "${out##*/}.zip" "${out##*/}"
+
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
